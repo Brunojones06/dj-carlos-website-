@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Book | DJ CARLOS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@700;800;900&family=Geist:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary-fixed": "#7df4ff", "surface-dim": "#131313",
+          "on-background": "#e5e2e1", "inverse-surface": "#e5e2e1",
+          "primary": "#dbfcff", "error-container": "#93000a",
+          "inverse-on-surface": "#313030", "surface": "#131313",
+          "surface-container-highest": "#353534", "surface-bright": "#3a3939",
+          "on-tertiary": "#223600", "tertiary-fixed-dim": "#94db00",
+          "surface-container-low": "#1c1b1b", "on-primary-fixed": "#002022",
+          "outline-variant": "#3b494b", "on-primary-fixed-variant": "#004f54",
+          "surface-container-lowest": "#0e0e0e", "inverse-primary": "#006970",
+          "background": "#131313", "surface-tint": "#00dbe9",
+          "primary-container": "#00f0ff", "surface-container-high": "#2a2a2a",
+          "on-secondary-container": "#590026", "on-surface-variant": "#b9cacb",
+          "on-tertiary-container": "#456900", "error": "#ffb4ab",
+          "on-primary": "#00363a", "secondary": "#ffb1c3",
+          "secondary-container": "#ff4b89", "on-secondary": "#66002c",
+          "secondary-fixed": "#ffd9e0", "secondary-fixed-dim": "#ffb1c3",
+          "tertiary-fixed": "#a9f900", "surface-container": "#201f1f",
+          "on-surface": "#e5e2e1", "on-secondary-fixed-variant": "#8f0041",
+          "tertiary-container": "#a2ef00", "outline": "#849495",
+          "on-tertiary-fixed-variant": "#334f00", "tertiary": "#e5ffba",
+          "on-error": "#690005", "surface-variant": "#353534"
+        },
+        borderRadius: { "DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px" },
+        spacing: {
+          "margin-mobile":"20px","unit":"4px","container-max":"1440px",
+          "margin-desktop":"64px","gutter":"24px"
+        },
+        fontFamily: {
+          "body-lg":["Geist"],"headline-lg":["Anybody"],"label-mono":["Geist"],
+          "display-hero":["Anybody"],"body-md":["Geist"],
+          "headline-md":["Anybody"],"headline-lg-mobile":["Anybody"]
+        },
+        fontSize: {
+          "body-lg":  ["18px",{"lineHeight":"1.6","fontWeight":"400"}],
+          "headline-lg":["48px",{"lineHeight":"1.1","fontWeight":"800"}],
+          "label-mono":["12px",{"lineHeight":"1.0","letterSpacing":"0.1em","fontWeight":"600"}],
+          "display-hero":["80px",{"lineHeight":"1.0","letterSpacing":"-0.04em","fontWeight":"900"}],
+          "body-md":  ["16px",{"lineHeight":"1.6","fontWeight":"400"}],
+          "headline-md":["24px",{"lineHeight":"1.2","fontWeight":"700"}],
+          "headline-lg-mobile":["32px",{"lineHeight":"1.1","fontWeight":"800"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #050505; color: #e5e2e1; overflow-x: hidden; }
+
+  /* ── Shader canvas ── */
+  #shader-canvas { display:block; width:100%; height:100%; }
+
+  /* ── Glass ── */
+  .glass-panel {
+    background: rgba(19,19,19,0.55);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* ── Form fields ── */
+  .field-wrap { position: relative; }
+
+  .form-input {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 0.25rem;
+    color: #e5e2e1;
+    padding: 0 1rem;
+    /* 16px minimum prevents iOS Safari from auto-zooming on focus */
+    font-size: 1rem;
+    font-family: 'Geist', system-ui, sans-serif;
+    outline: none;
+    /* 48px minimum meets WCAG 2.5.5 touch target size */
+    min-height: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    -webkit-appearance: none;
+    /* Remove tap flash on mobile */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .form-input::placeholder { color: rgba(185,202,203,0.4); }
+
+  .form-input:focus {
+    border-color: #00f0ff;
+    box-shadow: 0 0 0 3px rgba(0,240,255,0.12), 0 0 16px rgba(0,240,255,0.08);
+    background: rgba(0,240,255,0.04);
+  }
+
+  /* Date: tint the native calendar icon on desktop; on mobile the
+     browser draws its own UI so hide our decorative overlay icon */
+  .form-input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.7) sepia(1) saturate(3) hue-rotate(160deg);
+    cursor: pointer;
+    opacity: 0.7;
+  }
+
+  /* On touch devices the native date picker fills the right edge —
+     pull the icon out of the way so it doesn't overlap */
+  @media (hover: none) and (pointer: coarse) {
+    .date-icon { display: none; }
+    .form-input[type="date"] { padding-right: 1rem; }
+  }
+
+  /* Select arrow (desktop only — mobile renders native picker chrome) */
+  select.form-input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2300f0ff' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+    cursor: pointer;
+  }
+
+  /* On touch devices suppress our custom arrow — the OS draws its own */
+  @media (hover: none) and (pointer: coarse) {
+    select.form-input {
+      background-image: none;
+      padding-right: 1rem;
+    }
+  }
+
+  select.form-input option { background: #1c1b1b; color: #e5e2e1; }
+
+  textarea.form-input {
+    resize: vertical;
+    min-height: 140px;
+    height: auto;
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+  }
+
+  /* Field label */
+  .field-label {
+    display: block;
+    font-family: 'Geist', system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #b9cacb;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Field icon */
+  .field-icon {
+    position: absolute;
+    right: 0.875rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(185,202,203,0.35);
+    font-size: 18px;
+    pointer-events: none;
+    transition: color 0.2s;
+  }
+
+  .field-wrap:focus-within .field-icon { color: #00f0ff; }
+
+  /* Submit button */
+  .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 3.5rem; /* 56px — prominent tap target */
+    padding: 0 2rem;
+    background: #00f0ff;
+    color: #00363a;
+    font-family: 'Anybody', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    border-radius: 0.25rem;
+    box-shadow: 0 0 24px rgba(0,240,255,0.35);
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .btn-submit:hover  { transform: translateY(-2px); box-shadow: 0 0 40px rgba(0,240,255,0.55); }
+  /* :active fires on both mouse click and touch — no JS needed for tap feedback */
+  .btn-submit:active { transform: scale(0.97); box-shadow: 0 0 16px rgba(0,240,255,0.3); }
+  .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* On touch devices, suppress hover (which sticks after tap) and
+     rely solely on :active for press feedback */
+  @media (hover: none) and (pointer: coarse) {
+    .btn-submit:hover { transform: none; box-shadow: 0 0 24px rgba(0,240,255,0.35); }
+    .form-input:hover { border-color: rgba(255,255,255,0.1); box-shadow: none; background: rgba(255,255,255,0.04); }
+  }
+
+  /* Neon divider */
+  .neon-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,240,255,0.4), transparent);
+  }
+
+  /* Confirmation state */
+  #confirmation {
+    display: none;
+    animation: fadeUp 0.5s ease forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0);    }
+  }
+</style>
+</head>
+<body class="font-body-md text-on-surface antialiased">
+
+<!-- ── NAV ── -->
+<nav class="fixed top-0 w-full z-50 bg-surface/40 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,240,255,0.1)] flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4">
+  <a href="index.html" class="font-headline-md text-headline-md font-black tracking-tighter text-primary-container">DJ CARLOS</a>
+  <div class="hidden md:flex items-center gap-8">
+    <a href="index.html#gigs" class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors">Gigs</a>
+    <a href="mixes.html"      class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors">Mixes</a>
+    <a href="booking.html"    class="font-body-lg text-body-lg text-primary-container font-bold border-b-2 border-primary-container">Book</a>
+  </div>
+  <a href="booking.html" class="px-6 py-2 bg-primary-container text-on-primary-fixed font-bold text-label-mono uppercase tracking-widest scale-95 active:scale-90 transition-transform hover:opacity-90 inline-block">
+    Get In Touch
+  </a>
+</nav>
+
+<main class="pt-24 min-h-screen">
+
+  <!-- ── HERO ── -->
+  <section class="relative overflow-hidden py-20 md:py-28 flex items-center justify-center text-center px-margin-mobile">
+
+    <!-- Shader background -->
+    <div class="absolute inset-0 z-0 opacity-60">
+      <canvas id="shader-canvas"></canvas>
+      <script>
+      (function(){
+        const canvas = document.getElementById('shader-canvas');
+        function sync(){
+          const w=canvas.clientWidth||1280, h=canvas.clientHeight||400;
+          if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+        }
+        if(typeof ResizeObserver!=='undefined') new ResizeObserver(sync).observe(canvas);
+        sync();
+        const gl=canvas.getContext('webgl')||canvas.getContext('experimental-webgl');
+        if(!gl)return;
+        const vs=`attribute vec2 a_position;varying vec2 v_tc;void main(){v_tc=a_position*.5+.5;gl_Position=vec4(a_position,0,1);}`;
+        const fs=`precision highp float;varying vec2 v_tc;uniform float u_time;
+void main(){
+  vec2 uv=v_tc;
+  float n=sin(uv.x*3.+u_time*.5)*cos(uv.y*2.-u_time*.3)+sin(uv.y*4.+u_time*.2)*cos(uv.x*5.+u_time*.4);
+  vec3 c=mix(vec3(0,.1,.2),vec3(0,.8,1.),clamp(n+uv.x,0.,1.));
+  c=mix(c,vec3(1.,0.,.5),clamp(sin(u_time*.2)*.5+.5-uv.y,0.,1.));
+  gl_FragColor=vec4(c*.5,1.);
+}`;
+        function sh(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x;}
+        const p=gl.createProgram();
+        gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));
+        gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));
+        gl.linkProgram(p);gl.useProgram(p);
+        const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+        gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+        const pos=gl.getAttribLocation(p,'a_position');
+        gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+        const uT=gl.getUniformLocation(p,'u_time');
+        function render(t){
+          sync();gl.viewport(0,0,canvas.width,canvas.height);
+          if(uT)gl.uniform1f(uT,t*.001);
+          gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(render);
+        }
+        render(0);
+      })();
+      </script>
+    </div>
+
+    <!-- Gradient overlay to darken bottom -->
+    <div class="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[#050505]/60 to-[#050505]"></div>
+
+    <div class="relative z-10">
+      <span class="font-label-mono text-label-mono text-secondary tracking-widest uppercase block mb-4">
+        Let's Make It Happen
+      </span>
+      <h1 class="font-display-hero text-5xl md:text-7xl lg:text-[80px] text-primary-container tracking-tighter leading-none mb-5"
+          style="text-shadow:0 0 30px rgba(0,240,255,0.4),0 0 60px rgba(0,240,255,0.15);">
+        BOOK DJ CARLOS
+      </h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mx-auto">
+        Fill in the details below and Carlos will get back to you within 24 hours.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── FORM SECTION ── -->
+  <section class="px-margin-mobile md:px-margin-desktop pb-24">
+    <div class="max-w-3xl mx-auto">
+
+      <!-- Form card -->
+      <div class="glass-panel rounded-xl p-8 md:p-12" id="form-card">
+
+        <form id="booking-form" action="https://formspree.io/f/xvzjbkkz" method="POST" novalidate>
+
+          <!-- Row 1: Name + Email -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <label class="field-label" for="name">Your Name</label>
+              <div class="field-wrap">
+                <input class="form-input" id="name" name="name" type="text"
+                       placeholder="Carlos Fernández" required
+                       autocomplete="name"
+                       autocapitalize="words"
+                       autocorrect="off"
+                       spellcheck="false">
+                <span class="material-symbols-outlined field-icon">person</span>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="email">Email Address</label>
+              <div class="field-wrap">
+                <input class="form-input" id="email" name="email" type="email"
+                       placeholder="you@example.com" required
+                       autocomplete="email"
+                       autocapitalize="off"
+                       autocorrect="off"
+                       spellcheck="false"
+                       inputmode="email">
+                <span class="material-symbols-outlined field-icon">mail</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Date + Event Type -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <label class="field-label" for="event-date">Event Date</label>
+              <div class="field-wrap">
+                <input class="form-input" id="event-date" name="event_date" type="date" required
+                       autocomplete="off">
+                <span class="material-symbols-outlined field-icon date-icon" style="pointer-events:none;">calendar_month</span>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="event-type">Event Type</label>
+              <div class="field-wrap">
+                <select class="form-input" id="event-type" name="event_type" required>
+                  <option value="" disabled selected>Select type…</option>
+                  <option>Wedding</option>
+                  <option>Corporate</option>
+                  <option>Club Night</option>
+                  <option>Private Party</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: Venue + Budget -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <label class="field-label" for="venue">Venue Name</label>
+              <div class="field-wrap">
+                <input class="form-input" id="venue" name="venue" type="text"
+                       placeholder="Foro Sol, CDMX" required
+                       autocomplete="off"
+                       autocapitalize="words"
+                       autocorrect="off"
+                       spellcheck="false">
+                <span class="material-symbols-outlined field-icon">location_on</span>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="budget">Budget Range</label>
+              <div class="field-wrap">
+                <select class="form-input" id="budget" name="budget" required>
+                  <option value="" disabled selected>Select budget…</option>
+                  <option>Under $500</option>
+                  <option>$500–$1,000</option>
+                  <option>$1,000–$2,500</option>
+                  <option>$2,500+</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 4: Additional details -->
+          <div class="mb-8">
+            <label class="field-label" for="details">Additional Details</label>
+            <div class="field-wrap">
+              <textarea class="form-input" id="details" name="details"
+                        placeholder="Tell Carlos about the vibe, set length, special requests, or anything else…"
+                        autocapitalize="sentences"
+                        spellcheck="true"></textarea>
+            </div>
+          </div>
+
+          <div class="neon-line mb-8"></div>
+
+          <!-- Error message -->
+          <p id="form-error" class="hidden text-sm text-red-400 font-label-mono mb-4 text-center"></p>
+
+          <!-- Submit -->
+          <button type="submit" class="btn-submit" id="submit-btn">
+            <span class="material-symbols-outlined text-xl" style="font-variation-settings:'FILL' 1;">send</span>
+            Send Booking Request
+          </button>
+
+          <p class="font-label-mono text-label-mono text-on-surface-variant opacity-50 text-center mt-5">
+            No spam. Carlos responds within 24 hours.
+          </p>
+
+        </form>
+
+        <!-- ── Confirmation ── -->
+        <div id="confirmation" class="text-center py-8">
+          <div class="flex items-center justify-center w-20 h-20 rounded-full bg-primary-container/10 border border-primary-container/30 mx-auto mb-6"
+               style="box-shadow:0 0 30px rgba(0,240,255,0.2);">
+            <span class="material-symbols-outlined text-5xl text-primary-container"
+                  style="font-variation-settings:'FILL' 1;">check_circle</span>
+          </div>
+          <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-tight text-primary-container mb-3">
+            Request Sent!
+          </h2>
+          <p class="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-sm mx-auto">
+            Carlos has your details and will be in touch within 24 hours. Get ready to make some noise.
+          </p>
+          <a href="index.html"
+             class="inline-flex items-center gap-2 font-label-mono text-label-mono text-primary-container border border-primary-container/30 px-6 py-3 hover:bg-primary-container/10 transition-colors">
+            <span class="material-symbols-outlined text-base">arrow_back</span>
+            Back to Home
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Side info pills -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+        <div class="glass-panel rounded-lg p-5 flex items-center gap-4">
+          <span class="material-symbols-outlined text-3xl text-primary-container flex-shrink-0"
+                style="font-variation-settings:'FILL' 1;">bolt</span>
+          <div>
+            <p class="font-label-mono text-label-mono text-on-surface-variant uppercase">Response</p>
+            <p class="font-headline-md text-[16px] font-bold text-on-surface">Within 24h</p>
+          </div>
+        </div>
+        <div class="glass-panel rounded-lg p-5 flex items-center gap-4">
+          <span class="material-symbols-outlined text-3xl text-secondary flex-shrink-0"
+                style="font-variation-settings:'FILL' 1;">public</span>
+          <div>
+            <p class="font-label-mono text-label-mono text-on-surface-variant uppercase">Coverage</p>
+            <p class="font-headline-md text-[16px] font-bold text-on-surface">MX &amp; Worldwide</p>
+          </div>
+        </div>
+        <div class="glass-panel rounded-lg p-5 flex items-center gap-4">
+          <span class="material-symbols-outlined text-3xl text-primary-container flex-shrink-0"
+                style="font-variation-settings:'FILL' 1;">verified</span>
+          <div>
+            <p class="font-label-mono text-label-mono text-on-surface-variant uppercase">Experience</p>
+            <p class="font-headline-md text-[16px] font-bold text-on-surface">10+ Years</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="w-full py-12 bg-surface-container-lowest border-t border-white/5 flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop gap-gutter">
+  <div class="font-headline-md text-headline-md text-primary font-black tracking-tighter">DJ CARLOS</div>
+  <div class="flex flex-wrap justify-center gap-8 my-8 md:my-0">
+    <a class="font-label-mono text-label-mono text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="https://www.instagram.com/djcarlosmx" target="_blank" rel="noopener">Instagram</a>
+    <a class="font-label-mono text-label-mono text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="https://soundcloud.com/djcarlosmx" target="_blank" rel="noopener">Soundcloud</a>
+    <a class="font-label-mono text-label-mono text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="https://open.spotify.com/artist/djcarlosmx" target="_blank" rel="noopener">Spotify</a>
+    <a class="font-label-mono text-label-mono text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="booking.html" target="_blank" rel="noopener">Press Kit</a>
+  </div>
+  <div class="font-label-mono text-label-mono text-on-surface-variant opacity-60">
+    © 2026 DJ CARLOS. ALL RIGHTS RESERVED.
+  </div>
+</footer>
+
+<script>
+const form      = document.getElementById('booking-form');
+const submitBtn = document.getElementById('submit-btn');
+const errorMsg  = document.getElementById('form-error');
+const confirm   = document.getElementById('confirmation');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  errorMsg.classList.add('hidden');
+
+  // Basic client-side validation
+  const required = form.querySelectorAll('[required]');
+  let valid = true;
+  required.forEach(el => {
+    if (!el.value.trim()) { el.focus(); valid = false; }
+  });
+  if (!valid) {
+    errorMsg.textContent = 'Please fill in all required fields.';
+    errorMsg.classList.remove('hidden');
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = `
+    <svg class="animate-spin h-5 w-5 text-on-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+    </svg>
+    Sending…`;
+
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    });
+
+    if (res.ok) {
+      form.style.display = 'none';
+      confirm.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      throw new Error('Server error');
+    }
+  } catch {
+    errorMsg.textContent = 'Something went wrong. Please try again or email booking@djcarlos.mx.';
+    errorMsg.classList.remove('hidden');
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = `<span class="material-symbols-outlined text-xl" style="font-variation-settings:'FILL' 1;">send</span> Send Booking Request`;
+  }
+});
+</script>
+
+</body>
+</html>

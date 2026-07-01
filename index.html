@@ -135,23 +135,104 @@
     0%   { height: 10px; }
     100% { height: 40px; }
   }
+
+  /* ── Mobile nav menu ── */
+  #mobile-menu {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.38s cubic-bezier(0.4,0,0.2,1), opacity 0.25s ease;
+    background: rgba(8,8,8,0.97);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-top: 1px solid transparent;
+  }
+  #mobile-menu.open {
+    max-height: 360px;
+    opacity: 1;
+    border-top-color: rgba(0,240,255,0.12);
+  }
+  .mnav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 52px;
+    padding: 0 1.25rem;
+    font-family: 'Geist', system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #b9cacb;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: color 0.15s, background 0.15s;
+  }
+  .mnav-link:active { color: #00f0ff; background: rgba(0,240,255,0.06); }
+  .mnav-link.current { color: #00f0ff; }
+  .mnav-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    margin: 14px 16px 18px;
+    background: #00f0ff;
+    color: #00363a;
+    font-family: 'Anybody', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 0.25rem;
+    box-shadow: 0 0 18px rgba(0,240,255,0.28);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .mnav-cta:active { opacity: 0.82; }
+  .hamburger-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: #b9cacb;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
 </style>
 </head>
 <body class="font-body-md text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<script src="loader.js"></script>
 
 <!-- ── NAV ── -->
-<nav class="fixed top-0 w-full bg-surface/40 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,240,255,0.1)] z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4">
-  <div class="font-headline-md text-headline-md font-black tracking-tighter text-primary-container">
-    DJ CARLOS
+<nav class="fixed top-0 w-full bg-surface/40 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,240,255,0.1)] z-50">
+  <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4">
+    <a href="index.html" class="font-headline-md text-headline-md font-black tracking-tighter text-primary-container">DJ CARLOS</a>
+    <div class="hidden md:flex items-center gap-8">
+      <a class="font-body-lg text-body-lg text-primary-container font-bold border-b-2 border-primary-container" href="index.html">Home</a>
+      <a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors" href="mixes.html">Mixes</a>
+      <a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors" href="booking.html">Book</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="booking.html" class="hidden md:inline-block px-6 py-2 bg-primary-container text-on-primary-container font-bold text-label-mono uppercase tracking-widest scale-95 active:scale-90 transition-transform hover:opacity-90">
+        Get In Touch
+      </a>
+      <button class="hamburger-btn md:hidden" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+        <span class="material-symbols-outlined" id="mobile-menu-icon">menu</span>
+      </button>
+    </div>
   </div>
-  <div class="hidden md:flex items-center gap-8">
-    <a class="font-body-lg text-body-lg text-primary-container font-bold border-b-2 border-primary-container" href="#">Gigs</a>
-    <a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors" href="mixes.html">Mixes</a>
-    <a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors" href="booking.html">Book</a>
+  <div id="mobile-menu" class="md:hidden">
+    <a href="index.html"   class="mnav-link current"><span class="material-symbols-outlined text-xl" style="font-variation-settings:'FILL' 1;">home</span>Home</a>
+    <a href="mixes.html"   class="mnav-link"><span class="material-symbols-outlined text-xl">music_note</span>Mixes</a>
+    <a href="booking.html" class="mnav-link"><span class="material-symbols-outlined text-xl">calendar_month</span>Book</a>
+    <a href="booking.html" class="mnav-cta">Book DJ Carlos</a>
   </div>
-  <a href="booking.html" class="px-6 py-2 bg-primary-container text-on-primary-container font-bold text-label-mono uppercase tracking-widest scale-95 active:scale-90 transition-transform hover:opacity-90 inline-block">
-    Get In Touch
-  </a>
 </nav>
 
 <main>
@@ -261,9 +342,9 @@ void main() {
       <p class="font-headline-md text-headline-md text-on-surface-variant uppercase tracking-[0.4em] mb-12">
         Bringing the Beat to Mexico City &amp; Beyond
       </p>
-      <button class="group relative inline-flex items-center justify-center px-10 py-4 font-headline-md text-headline-md bg-primary-container text-on-primary-container font-black neon-glow-primary transition-all duration-300 hover:scale-105 active:scale-95">
+      <a href="booking.html" class="group relative inline-flex items-center justify-center px-10 py-4 font-headline-md text-headline-md bg-primary-container text-on-primary-container font-black neon-glow-primary transition-all duration-300 hover:scale-105 active:scale-95">
         Book Now
-      </button>
+      </a>
     </div>
 
     <!-- Scroll Indicator -->
@@ -504,5 +585,22 @@ void main() {
   }, 500);
 </script>
 
+<script>
+(function () {
+  var btn  = document.getElementById('mobile-menu-btn');
+  var menu = document.getElementById('mobile-menu');
+  var icon = document.getElementById('mobile-menu-icon');
+  if (!btn) return;
+  function close() { menu.classList.remove('open'); icon.textContent = 'menu'; btn.setAttribute('aria-expanded','false'); }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = menu.classList.toggle('open');
+    icon.textContent = open ? 'close' : 'menu';
+    btn.setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('click', function (e) { if (!btn.closest('nav').contains(e.target)) close(); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+})();
+</script>
 </body>
 </html>

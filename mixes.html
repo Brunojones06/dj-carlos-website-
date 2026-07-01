@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Mixes | DJ CARLOS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@700;800;900&family=Geist:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary-fixed": "#7df4ff", "surface-dim": "#131313",
+          "on-background": "#e5e2e1", "inverse-surface": "#e5e2e1",
+          "primary": "#dbfcff", "error-container": "#93000a",
+          "inverse-on-surface": "#313030", "surface": "#131313",
+          "surface-container-highest": "#353534", "surface-bright": "#3a3939",
+          "on-tertiary": "#223600", "tertiary-fixed-dim": "#94db00",
+          "surface-container-low": "#1c1b1b", "on-primary-fixed": "#002022",
+          "outline-variant": "#3b494b", "on-primary-fixed-variant": "#004f54",
+          "surface-container-lowest": "#0e0e0e", "inverse-primary": "#006970",
+          "background": "#131313", "surface-tint": "#00dbe9",
+          "primary-container": "#00f0ff", "surface-container-high": "#2a2a2a",
+          "on-secondary-container": "#590026", "on-surface-variant": "#b9cacb",
+          "on-tertiary-container": "#456900", "error": "#ffb4ab",
+          "on-primary": "#00363a", "secondary": "#ffb1c3",
+          "secondary-container": "#ff4b89", "on-secondary": "#66002c",
+          "secondary-fixed": "#ffd9e0", "secondary-fixed-dim": "#ffb1c3",
+          "tertiary-fixed": "#a9f900", "surface-container": "#201f1f",
+          "on-surface": "#e5e2e1", "on-secondary-fixed-variant": "#8f0041",
+          "tertiary-container": "#a2ef00", "outline": "#849495",
+          "on-tertiary-fixed-variant": "#334f00", "tertiary": "#e5ffba",
+          "on-error": "#690005", "surface-variant": "#353534"
+        },
+        borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        spacing: {
+          "margin-mobile": "20px", "unit": "4px", "container-max": "1440px",
+          "margin-desktop": "64px", "gutter": "24px"
+        },
+        fontFamily: {
+          "body-lg": ["Geist"], "headline-lg": ["Anybody"], "label-mono": ["Geist"],
+          "display-hero": ["Anybody"], "body-md": ["Geist"],
+          "headline-md": ["Anybody"], "headline-lg-mobile": ["Anybody"]
+        },
+        fontSize: {
+          "body-lg":   ["18px", { lineHeight:"1.6", fontWeight:"400" }],
+          "headline-lg": ["48px", { lineHeight:"1.1", fontWeight:"800" }],
+          "label-mono":  ["12px", { lineHeight:"1.0", letterSpacing:"0.1em", fontWeight:"600" }],
+          "display-hero":["80px", { lineHeight:"1.0", letterSpacing:"-0.04em", fontWeight:"900" }],
+          "body-md":   ["16px", { lineHeight:"1.6", fontWeight:"400" }],
+          "headline-md": ["24px", { lineHeight:"1.2", fontWeight:"700" }],
+          "headline-lg-mobile": ["32px", { lineHeight:"1.1", fontWeight:"800" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #050505; color: #e5e2e1; overflow-x: hidden; }
+
+  .glass-panel {
+    background: rgba(19,19,19,0.5);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .neon-glow-primary { box-shadow: 0 0 20px rgba(0,240,255,0.35); }
+  .neon-glow-primary:hover { box-shadow: 0 0 40px rgba(0,240,255,0.55); }
+
+  .visualizer-bar { transition: height 0.12s ease; }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    background: rgba(255,255,255,0.1);
+    height: 4px;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 14px; width: 14px;
+    border-radius: 50%;
+    background: #00f0ff;
+    cursor: pointer;
+    box-shadow: 0 0 10px #00f0ff;
+  }
+
+  .track-row {
+    border-left: 2px solid transparent;
+    transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+  }
+  .track-row:hover { border-left-color: rgba(0,240,255,0.4); background: rgba(255,255,255,0.03); }
+  .track-row.active { border-left-color: #00f0ff; background: rgba(0,240,255,0.05); }
+
+  .progress-track {
+    cursor: pointer;
+    height: 16px;
+    display: flex;
+    align-items: center;
+  }
+  .progress-track:hover .progress-handle { transform: scale(1); }
+  .progress-handle { transition: transform 0.15s; transform: scale(0); }
+
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+  .spin-slow { animation: spin-slow 4s linear infinite; }
+  .spin-paused { animation-play-state: paused; }
+
+  /* ── Mobile unlock overlay ── */
+  #audio-unlock-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5,5,5,0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    opacity: 1;
+    transition: opacity 0.45s ease;
+    cursor: pointer;
+  }
+  #audio-unlock-overlay.dismissing {
+    opacity: 0;
+    pointer-events: none;
+  }
+  #audio-unlock-overlay.gone { display: none; }
+
+  /* pulsing ring behind the play button */
+  @keyframes unlock-ring {
+    0%   { transform: scale(1);   opacity: 0.55; }
+    100% { transform: scale(1.7); opacity: 0; }
+  }
+  .unlock-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid #00f0ff;
+    animation: unlock-ring 1.8s ease-out infinite;
+  }
+  .unlock-ring:nth-child(2) { animation-delay: 0.6s; }
+  .unlock-ring:nth-child(3) { animation-delay: 1.2s; }
+
+  /* ── Sticky Player ── */
+  #sticky-player {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 60;
+    background: rgba(10,10,10,0.94);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border-top: 1px solid rgba(0,240,255,0.18);
+    box-shadow: 0 -6px 40px rgba(0,0,0,0.6), 0 -1px 0 rgba(0,240,255,0.08);
+    transform: translateY(110%);
+    transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+    will-change: transform;
+  }
+  #sticky-player.visible { transform: translateY(0); }
+
+  /* thin scrub line at very top of the bar */
+  .sp-rail {
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: rgba(255,255,255,0.06);
+    cursor: pointer;
+    z-index: 2;
+  }
+  .sp-rail-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00f0ff, #ff4b89);
+    width: 0%;
+    pointer-events: none;
+    transition: width 0.25s linear;
+  }
+  /* thicker interactive bar shown in expanded mode */
+  .sp-seek-track {
+    cursor: pointer;
+    height: 18px;
+    display: flex;
+    align-items: center;
+  }
+  .sp-seek-track:hover .sp-seek-handle { opacity: 1; transform: scale(1); }
+  .sp-seek-handle {
+    transition: transform 0.15s, opacity 0.15s;
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  /* expanded extras panel */
+  .sp-extras {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.38s cubic-bezier(0.4,0,0.2,1), opacity 0.28s ease;
+  }
+  #sticky-player.expanded .sp-extras {
+    max-height: 90px;
+    opacity: 1;
+  }
+
+  /* chevron rotation */
+  .sp-chevron {
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  #sticky-player.expanded .sp-chevron { transform: rotate(180deg); }
+
+  /* push page content up so footer isn't clipped */
+  body.has-sticky-player footer { padding-bottom: 80px; }
+  body.has-sticky-player.player-expanded footer { padding-bottom: 152px; }
+</style>
+</head>
+<body class="font-body-md text-on-surface antialiased">
+
+<!-- ── NAV (matches index.html) ── -->
+<nav class="fixed top-0 w-full z-50 bg-surface/40 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,240,255,0.1)] flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4">
+  <a href="index.html" class="font-headline-md text-headline-md font-black tracking-tighter text-primary-container">DJ CARLOS</a>
+  <div class="hidden md:flex items-center gap-8">
+    <a href="index.html#gigs" class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors">Gigs</a>
+    <a href="mixes.html"      class="font-body-lg text-body-lg text-primary-container font-bold border-b-2 border-primary-container">Mixes</a>
+    <a href="booking.html" class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors">Book</a>
+  </div>
+  <a href="booking.html" class="px-6 py-2 bg-primary-container text-on-primary-fixed font-bold text-label-mono uppercase tracking-widest scale-95 active:scale-90 transition-transform hover:opacity-90 inline-block">
+    Get In Touch
+  </a>
+</nav>
+
+<main class="pt-24 min-h-screen">
+
+  <!-- ── HERO PLAYER ── -->
+  <section class="px-margin-mobile md:px-margin-desktop py-12 md:py-20">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-end">
+
+        <!-- Left: Now Playing -->
+        <div class="lg:col-span-5 flex flex-col justify-end space-y-5 mb-8 lg:mb-0">
+          <span class="font-label-mono text-label-mono text-secondary tracking-widest uppercase">Now Playing</span>
+
+          <!-- Album art disc -->
+          <div class="relative w-28 h-28 mb-2">
+            <img id="hero-art"
+                 src="https://picsum.photos/seed/mix1/112/112"
+                 class="w-28 h-28 rounded-full object-cover spin-slow spin-paused border-2 border-primary-container/30"
+                 alt="album art">
+            <div class="absolute inset-0 rounded-full border border-primary-container/20 pointer-events-none"></div>
+            <div class="absolute inset-[38%] rounded-full bg-[#050505]"></div>
+          </div>
+
+          <h1 id="hero-title"
+              class="font-display-hero text-4xl md:text-6xl lg:text-7xl text-primary leading-none tracking-tighter">
+            MIDNIGHT<br>RESONANCE
+          </h1>
+          <div class="flex items-center gap-4">
+            <span id="hero-genre"
+                  class="bg-surface-variant px-3 py-1 text-label-mono text-primary-container font-bold border-l-2 border-primary-container">
+              TECHNO
+            </span>
+            <span id="hero-duration" class="font-label-mono text-on-surface-variant">—:——</span>
+          </div>
+        </div>
+
+        <!-- Right: Player glass panel -->
+        <div class="lg:col-span-7">
+          <div class="glass-panel p-8 md:p-10 rounded-xl relative overflow-hidden">
+
+            <!-- Background visualizer -->
+            <div class="absolute bottom-0 left-0 right-0 flex items-end justify-between px-4 h-32 opacity-20 pointer-events-none"
+                 id="visualizer"></div>
+
+            <div class="relative z-10 flex flex-col space-y-8">
+
+              <!-- Transport controls -->
+              <div class="flex flex-wrap items-center justify-between gap-6">
+                <div class="flex items-center gap-6">
+
+                  <button id="btn-prev"
+                          class="text-on-surface-variant hover:text-primary-container transition-colors active:scale-90">
+                    <span class="material-symbols-outlined text-4xl">skip_previous</span>
+                  </button>
+
+                  <button id="btn-play"
+                          class="w-20 h-20 rounded-full bg-primary-container text-on-primary flex items-center justify-center neon-glow-primary hover:scale-105 active:scale-95 transition-all">
+                    <span class="material-symbols-outlined text-5xl" id="play-icon"
+                          style="font-variation-settings:'FILL' 1;">play_arrow</span>
+                  </button>
+
+                  <button id="btn-next"
+                          class="text-on-surface-variant hover:text-primary-container transition-colors active:scale-90">
+                    <span class="material-symbols-outlined text-4xl">skip_next</span>
+                  </button>
+                </div>
+
+                <!-- Volume -->
+                <div class="flex items-center gap-3 glass-panel px-4 py-2 rounded-full">
+                  <span class="material-symbols-outlined text-on-surface-variant text-xl">volume_up</span>
+                  <input id="volume-slider" type="range" min="0" max="100" value="80" class="w-24 md:w-32 accent-primary-container">
+                </div>
+              </div>
+
+              <!-- Progress bar -->
+              <div class="space-y-2">
+                <div class="flex justify-between font-label-mono text-label-mono text-on-surface-variant">
+                  <span id="time-current">0:00</span>
+                  <span id="time-total">—:——</span>
+                </div>
+                <div class="progress-track group" id="progress-track">
+                  <div class="w-full h-1 bg-white/10 rounded-full overflow-visible relative">
+                    <div id="progress-fill"
+                         class="h-full bg-gradient-to-r from-primary-container to-secondary-container rounded-full relative"
+                         style="width:0%">
+                      <div class="progress-handle absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow-[0_0_10px_rgba(0,240,255,0.8)]"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MIX ARCHIVE ── -->
+  <section class="px-margin-mobile md:px-margin-desktop py-12 md:py-20 bg-surface-container-low/40">
+    <div class="max-w-[1440px] mx-auto">
+
+      <div class="mb-10 flex justify-between items-end">
+        <div>
+          <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background tracking-tight">
+            Mix Archive
+          </h2>
+          <p class="text-on-surface-variant font-body-lg mt-1">
+            Selected recordings from live sets and studio sessions.
+          </p>
+        </div>
+        <span class="font-label-mono text-label-mono text-on-surface-variant opacity-60 hidden md:block">
+          5 TRACKS
+        </span>
+      </div>
+
+      <!-- Track list -->
+      <div class="space-y-3" id="track-list"></div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="w-full py-12 bg-surface-container-lowest border-t border-white/5 flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop gap-gutter">
+  <div class="font-headline-md text-headline-md text-primary font-black tracking-tighter">DJ CARLOS</div>
+  <div class="flex flex-wrap justify-center gap-8 my-8 md:my-0">
+    <a class="font-label-mono text-label-mono text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="https://www.instagram.com/djcarlosmx" target="_blank" rel="noopener">Instagram</a>
+    <a class="font-label-mono text-label-mono text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="https://soundcloud.com/djcarlosmx" target="_blank" rel="noopener">Soundcloud</a>
+    <a class="font-label-mono text-label-mono text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="https://open.spotify.com/artist/djcarlosmx" target="_blank" rel="noopener">Spotify</a>
+    <a class="font-label-mono text-label-mono text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="booking.html" target="_blank" rel="noopener">Press Kit</a>
+  </div>
+  <div class="font-label-mono text-label-mono text-on-surface-variant opacity-60">
+    © 2026 DJ CARLOS. ALL RIGHTS RESERVED.
+  </div>
+</footer>
+
+<!-- ── MOBILE AUDIO UNLOCK OVERLAY ── -->
+<div id="audio-unlock-overlay" style="display:none;">
+  <div class="text-center px-8 select-none">
+    <p class="font-label-mono text-label-mono text-on-surface-variant tracking-widest uppercase mb-10 opacity-50">
+      DJ CARLOS · MIXES
+    </p>
+
+    <!-- Pulsing play button -->
+    <div class="relative inline-flex items-center justify-center w-32 h-32 mb-10" id="unlock-btn">
+      <div class="unlock-ring"></div>
+      <div class="unlock-ring"></div>
+      <div class="unlock-ring"></div>
+      <div class="relative w-32 h-32 rounded-full bg-primary-container flex items-center justify-center"
+           style="box-shadow:0 0 50px rgba(0,240,255,0.55),0 0 100px rgba(0,240,255,0.2);">
+        <span class="material-symbols-outlined text-[64px] text-on-primary"
+              style="font-variation-settings:'FILL' 1;">play_arrow</span>
+      </div>
+    </div>
+
+    <h2 class="font-headline-lg text-headline-lg-mobile tracking-tight text-primary-container mb-3">
+      TAP TO PLAY
+    </h2>
+    <p class="font-body-md text-on-surface-variant opacity-60">
+      Tap anywhere to start the music
+    </p>
+  </div>
+</div>
+
+<!-- ── STICKY PLAYER ── -->
+<div id="sticky-player" aria-label="Mini player">
+  <!-- Thin scrub rail (always visible, non-interactive in compact) -->
+  <div class="sp-rail" id="sp-rail">
+    <div class="sp-rail-fill" id="sp-rail-fill"></div>
+  </div>
+
+  <!-- Main compact row -->
+  <div class="flex items-center gap-4 px-4 md:px-8 h-[68px] cursor-pointer select-none" id="sp-compact-row">
+
+    <!-- Art -->
+    <img id="sp-art" src="https://picsum.photos/seed/mix1/40/40"
+         class="w-10 h-10 rounded object-cover flex-shrink-0 border border-primary-container/20"
+         alt="art">
+
+    <!-- Title + genre -->
+    <div class="flex-1 min-w-0">
+      <p id="sp-title" class="font-headline-md text-[14px] text-on-surface truncate leading-tight">Midnight Resonance</p>
+      <p id="sp-genre" class="font-label-mono text-label-mono text-primary-container opacity-70 mt-0.5">TECHNO</p>
+    </div>
+
+    <!-- Skip prev (hidden on mobile) -->
+    <button id="sp-prev" class="hidden md:flex text-on-surface-variant hover:text-primary-container transition-colors active:scale-90 p-1" onclick="event.stopPropagation()">
+      <span class="material-symbols-outlined text-2xl">skip_previous</span>
+    </button>
+
+    <!-- Play/Pause -->
+    <button id="sp-play"
+            class="w-11 h-11 rounded-full bg-primary-container text-on-primary flex items-center justify-center flex-shrink-0 transition-all hover:scale-105 active:scale-95"
+            style="box-shadow:0 0 16px rgba(0,240,255,0.35)"
+            onclick="event.stopPropagation()">
+      <span id="sp-play-icon" class="material-symbols-outlined text-2xl"
+            style="font-variation-settings:'FILL' 1;">play_arrow</span>
+    </button>
+
+    <!-- Skip next (hidden on mobile) -->
+    <button id="sp-next" class="hidden md:flex text-on-surface-variant hover:text-primary-container transition-colors active:scale-90 p-1" onclick="event.stopPropagation()">
+      <span class="material-symbols-outlined text-2xl">skip_next</span>
+    </button>
+
+    <!-- Expand/collapse chevron -->
+    <button class="sp-chevron text-on-surface-variant hover:text-primary-container transition-colors p-1 ml-1" id="sp-toggle" onclick="event.stopPropagation()">
+      <span class="material-symbols-outlined text-2xl">expand_less</span>
+    </button>
+  </div>
+
+  <!-- Expanded extras -->
+  <div class="sp-extras px-4 md:px-8">
+    <div class="pb-4 space-y-2">
+      <!-- Times + seekable bar -->
+      <div class="flex items-center gap-3">
+        <span id="sp-time-cur" class="font-label-mono text-label-mono text-on-surface-variant w-9 text-right flex-shrink-0">0:00</span>
+        <div class="sp-seek-track flex-1" id="sp-seek-track">
+          <div class="w-full h-1 bg-white/10 rounded-full overflow-visible relative">
+            <div id="sp-seek-fill"
+                 class="h-full bg-gradient-to-r from-primary-container to-secondary-container rounded-full relative"
+                 style="width:0%">
+              <div class="sp-seek-handle absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow-[0_0_8px_rgba(0,240,255,0.9)]"></div>
+            </div>
+          </div>
+        </div>
+        <span id="sp-time-total" class="font-label-mono text-label-mono text-on-surface-variant w-9 flex-shrink-0">—:——</span>
+
+        <!-- Volume (desktop only) -->
+        <div class="hidden md:flex items-center gap-2 ml-2">
+          <span class="material-symbols-outlined text-on-surface-variant text-base">volume_up</span>
+          <input id="sp-vol" type="range" min="0" max="100" value="80" class="w-20 accent-primary-container">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ─────────────────────────────────────────────
+   Track data — royalty-free audio via SoundHelix
+───────────────────────────────────────────── */
+const TRACKS = [
+  {
+    title: "Midnight Resonance",
+    genre: "TECHNO",
+    art:   "https://picsum.photos/seed/mix1/64/64",
+    heroArt:"https://picsum.photos/seed/mix1/112/112",
+    src:   "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+  },
+  {
+    title: "Neon Dreams",
+    genre: "DEEP HOUSE",
+    art:   "https://picsum.photos/seed/mix2/64/64",
+    heroArt:"https://picsum.photos/seed/mix2/112/112",
+    src:   "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+  },
+  {
+    title: "Liquid Motion",
+    genre: "DRUM & BASS",
+    art:   "https://picsum.photos/seed/mix3/64/64",
+    heroArt:"https://picsum.photos/seed/mix3/112/112",
+    src:   "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+  },
+  {
+    title: "Dusk till Dawn",
+    genre: "MELODIC TECHNO",
+    art:   "https://picsum.photos/seed/mix4/64/64",
+    heroArt:"https://picsum.photos/seed/mix4/112/112",
+    src:   "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+  },
+  {
+    title: "The Catalyst",
+    genre: "PEAK TIME TECHNO",
+    art:   "https://picsum.photos/seed/mix5/64/64",
+    heroArt:"https://picsum.photos/seed/mix5/112/112",
+    src:   "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
+  }
+];
+
+/* ─────────────────────────────────────────────
+   State
+───────────────────────────────────────────── */
+let currentIndex  = 0;
+let isPlaying     = false;
+let audioUnlocked = sessionStorage.getItem("audioUnlocked") === "1";
+const audio       = new Audio();
+audio.volume      = 0.8;
+audio.preload     = "metadata";
+
+/* ─────────────────────────────────────────────
+   Mobile overlay
+───────────────────────────────────────────── */
+const overlay    = document.getElementById("audio-unlock-overlay");
+const isTouchDev = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
+
+function showOverlay() {
+  overlay.style.display = "flex";
+  // force reflow so the transition fires on first show
+  overlay.getBoundingClientRect();
+  overlay.classList.remove("dismissing", "gone");
+}
+
+function hideOverlay() {
+  overlay.classList.add("dismissing");
+  overlay.addEventListener("transitionend", () => {
+    overlay.classList.add("gone");
+    overlay.style.display = "none";
+  }, { once: true });
+}
+
+if (isTouchDev && !audioUnlocked) showOverlay();
+
+overlay.addEventListener("click", () => {
+  // This tap IS the user gesture — call play() synchronously here.
+  audio.play().then(() => {
+    audioUnlocked = true;
+    sessionStorage.setItem("audioUnlocked", "1");
+    setPlaying();
+    hideOverlay();
+  }).catch(() => {
+    // play() rejected even on tap — hide overlay and let them use the buttons
+    hideOverlay();
+  });
+});
+
+/* ─────────────────────────────────────────────
+   Helpers
+───────────────────────────────────────────── */
+function fmt(secs) {
+  if (!isFinite(secs) || isNaN(secs)) return "—:——";
+  const m = Math.floor(secs / 60);
+  const s = Math.floor(secs % 60);
+  return `${m}:${s.toString().padStart(2, "0")}`;
+}
+
+/* ─────────────────────────────────────────────
+   DOM refs — hero player
+───────────────────────────────────────────── */
+const heroTitle    = document.getElementById("hero-title");
+const heroGenre    = document.getElementById("hero-genre");
+const heroDuration = document.getElementById("hero-duration");
+const heroArtEl    = document.getElementById("hero-art");
+const playIcon     = document.getElementById("play-icon");
+const timeCurrent  = document.getElementById("time-current");
+const timeTotal    = document.getElementById("time-total");
+const progressFill = document.getElementById("progress-fill");
+const progressTrack= document.getElementById("progress-track");
+const volSlider    = document.getElementById("volume-slider");
+const disc         = heroArtEl;
+
+/* ─────────────────────────────────────────────
+   DOM refs — sticky player
+───────────────────────────────────────────── */
+const stickyBar    = document.getElementById("sticky-player");
+const spArt        = document.getElementById("sp-art");
+const spTitle      = document.getElementById("sp-title");
+const spGenre      = document.getElementById("sp-genre");
+const spPlayIcon   = document.getElementById("sp-play-icon");
+const spRailFill   = document.getElementById("sp-rail-fill");
+const spSeekFill   = document.getElementById("sp-seek-fill");
+const spSeekTrack  = document.getElementById("sp-seek-track");
+const spTimeCur    = document.getElementById("sp-time-cur");
+const spTimeTotal  = document.getElementById("sp-time-total");
+const spVol        = document.getElementById("sp-vol");
+let   stickyExpanded = false;
+
+/* ─────────────────────────────────────────────
+   tryPlay — single play entry-point
+   Must always be called synchronously inside a
+   user-gesture handler so iOS Safari allows it.
+───────────────────────────────────────────── */
+function tryPlay() {
+  const p = audio.play();
+  if (p !== undefined) {
+    p.then(setPlaying).catch(err => {
+      setPaused();
+      // If blocked (NotAllowedError), re-show the overlay so the user can unlock
+      if (!audioUnlocked && err.name === "NotAllowedError") showOverlay();
+    });
+  } else {
+    setPlaying(); // legacy browsers with no promise return
+  }
+}
+
+/* ─────────────────────────────────────────────
+   Load track
+───────────────────────────────────────────── */
+function loadTrack(index, autoPlay = false) {
+  currentIndex = index;
+  const t = TRACKS[index];
+
+  // Update UI first so it feels instant
+  heroTitle.innerHTML      = t.title.toUpperCase().replace(" ", "<br>");
+  heroGenre.textContent    = t.genre;
+  heroDuration.textContent = "—:——";
+  heroArtEl.src            = t.heroArt;
+  timeCurrent.textContent  = "0:00";
+  timeTotal.textContent    = "—:——";
+  progressFill.style.width = "0%";
+
+  spTitle.textContent     = t.title;
+  spGenre.textContent     = t.genre;
+  spArt.src               = t.art;
+  spRailFill.style.width  = "0%";
+  spSeekFill.style.width  = "0%";
+  spTimeCur.textContent   = "0:00";
+  spTimeTotal.textContent = "—:——";
+
+  stickyBar.classList.add("visible");
+  document.body.classList.add("has-sticky-player");
+  highlightRow(index);
+
+  // Set src — don't call audio.load() when we're about to play:
+  // calling load() then play() in the same gesture frame breaks iOS.
+  // When autoPlay=false we do call load() so metadata (duration) arrives.
+  audio.src = t.src;
+  if (autoPlay) {
+    tryPlay();        // play() triggers the load implicitly
+  } else {
+    audio.load();     // safe here — no play() follows, gesture chain irrelevant
+    setPaused();
+  }
+}
+
+function setPlaying() {
+  isPlaying = true;
+  playIcon.textContent   = "pause";
+  spPlayIcon.textContent = "pause";
+  disc.classList.remove("spin-paused");
+  vizRunning = true;
+  highlightRow(currentIndex);
+}
+
+function setPaused() {
+  isPlaying = false;
+  playIcon.textContent   = "play_arrow";
+  spPlayIcon.textContent = "play_arrow";
+  disc.classList.add("spin-paused");
+  highlightRow(currentIndex);
+}
+
+function highlightRow(index) {
+  document.querySelectorAll(".track-row").forEach((r, i) => {
+    r.classList.toggle("active", i === index);
+    const icon = r.querySelector(".row-play-icon");
+    if (icon) icon.textContent = (i === index && isPlaying) ? "pause" : "play_arrow";
+  });
+}
+
+/* ─────────────────────────────────────────────
+   Controls
+───────────────────────────────────────────── */
+document.getElementById("btn-play").addEventListener("click", () => {
+  if (!audio.src) return;
+  if (isPlaying) { audio.pause(); setPaused(); }
+  else           { tryPlay(); }
+  highlightRow(currentIndex);
+});
+
+document.getElementById("btn-prev").addEventListener("click", () => {
+  // restart if > 3s in, else go to previous
+  if (audio.currentTime > 3) {
+    audio.currentTime = 0;
+  } else {
+    loadTrack((currentIndex - 1 + TRACKS.length) % TRACKS.length, isPlaying);
+  }
+});
+
+document.getElementById("btn-next").addEventListener("click", () => {
+  loadTrack((currentIndex + 1) % TRACKS.length, isPlaying);
+});
+
+/* ─────────────────────────────────────────────
+   Audio events
+───────────────────────────────────────────── */
+audio.addEventListener("loadedmetadata", () => {
+  const d = fmt(audio.duration);
+  timeTotal.textContent    = d;
+  heroDuration.textContent = d;
+  spTimeTotal.textContent  = d;
+});
+
+audio.addEventListener("timeupdate", () => {
+  if (!isFinite(audio.duration)) return;
+  const pct = (audio.currentTime / audio.duration) * 100;
+  const pctStr = pct + "%";
+  progressFill.style.width = pctStr;
+  spRailFill.style.width   = pctStr;
+  spSeekFill.style.width   = pctStr;
+  const cur = fmt(audio.currentTime);
+  timeCurrent.textContent = cur;
+  spTimeCur.textContent   = cur;
+});
+
+audio.addEventListener("ended", () => {
+  loadTrack((currentIndex + 1) % TRACKS.length, true);
+});
+
+/* ─────────────────────────────────────────────
+   Seekable progress bar
+───────────────────────────────────────────── */
+let seeking = false;
+
+function seekTo(e) {
+  const rect = progressTrack.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  if (isFinite(audio.duration)) {
+    audio.currentTime = ratio * audio.duration;
+    progressFill.style.width = (ratio * 100) + "%";
+  }
+}
+
+progressTrack.addEventListener("mousedown", (e) => { seeking = true; seekTo(e); });
+window.addEventListener("mousemove",  (e) => { if (seeking) seekTo(e); });
+window.addEventListener("mouseup",    ()  => { seeking = false; });
+
+progressTrack.addEventListener("touchstart", (e) => { seeking = true; seekTo(e.touches[0]); }, { passive: true });
+window.addEventListener("touchmove",  (e) => { if (seeking) seekTo(e.touches[0]); }, { passive: true });
+window.addEventListener("touchend",   ()  => { seeking = false; });
+
+/* ─────────────────────────────────────────────
+   Volume
+───────────────────────────────────────────── */
+volSlider.addEventListener("input", () => {
+  audio.volume = volSlider.value / 100;
+});
+
+/* ─────────────────────────────────────────────
+   Visualizer
+───────────────────────────────────────────── */
+const vizEl  = document.getElementById("visualizer");
+const vizBars = [];
+const BAR_COUNT = 40;
+
+for (let i = 0; i < BAR_COUNT; i++) {
+  const b = document.createElement("div");
+  b.className = "visualizer-bar w-1.5 bg-gradient-to-t from-primary-container to-secondary-container rounded-t-full";
+  b.style.height = "10%";
+  vizEl.appendChild(b);
+  vizBars.push(b);
+}
+
+let vizRunning = false;
+let vizTargets = vizBars.map(() => 10);
+
+function animateViz() {
+  if (vizRunning) {
+    vizBars.forEach((b, i) => {
+      if (Math.random() < 0.3) vizTargets[i] = Math.random() * 85 + 10;
+      const cur = parseFloat(b.style.height);
+      b.style.height = (cur + (vizTargets[i] - cur) * 0.15) + "%";
+    });
+  } else {
+    vizBars.forEach(b => {
+      const cur = parseFloat(b.style.height);
+      if (cur > 10.1) b.style.height = (cur * 0.9) + "%";
+    });
+  }
+  requestAnimationFrame(animateViz);
+}
+animateViz();
+
+audio.addEventListener("play",  () => { vizRunning = true; });
+audio.addEventListener("pause", () => { vizRunning = false; });
+
+/* ─────────────────────────────────────────────
+   Build track list
+───────────────────────────────────────────── */
+const trackList = document.getElementById("track-list");
+
+TRACKS.forEach((t, i) => {
+  const row = document.createElement("div");
+  row.className = "track-row glass-panel rounded-lg p-5 flex flex-col md:flex-row md:items-center justify-between gap-5 cursor-pointer";
+
+  row.innerHTML = `
+    <div class="flex items-center gap-5 flex-1 min-w-0">
+      <!-- Index / play indicator -->
+      <div class="flex-shrink-0 w-8 text-center">
+        <span class="font-label-mono text-label-mono text-on-surface-variant row-index">${i + 1}</span>
+      </div>
+
+      <!-- Art -->
+      <div class="relative flex-shrink-0 w-14 h-14 rounded-lg overflow-hidden bg-surface-variant">
+        <img src="${t.art}" alt="${t.title}" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity">
+        <div class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 hover:opacity-100 transition-opacity row-play-overlay">
+          <span class="material-symbols-outlined text-primary-container text-2xl" style="font-variation-settings:'FILL' 1;">play_circle</span>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="min-w-0">
+        <h3 class="font-headline-md text-headline-md text-on-surface truncate">${t.title}</h3>
+        <div class="flex items-center gap-3 mt-1">
+          <span class="font-label-mono text-label-mono text-primary-container bg-primary-container/10 border border-primary-container/20 px-2 py-0.5 rounded">${t.genre}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-3 flex-shrink-0">
+      <span class="font-label-mono text-label-mono text-on-surface-variant row-duration">—:——</span>
+      <button class="p-2 text-on-surface-variant hover:text-secondary transition-colors" onclick="event.stopPropagation()">
+        <span class="material-symbols-outlined">favorite_border</span>
+      </button>
+      <button class="flex items-center gap-2 bg-white/8 hover:bg-primary-container hover:text-on-primary px-5 py-2 font-bold text-label-mono uppercase tracking-widest transition-all duration-200 row-play-btn" onclick="event.stopPropagation()">
+        <span class="material-symbols-outlined text-sm row-play-icon" style="font-variation-settings:'FILL' 1;">play_arrow</span>
+        Play
+      </button>
+    </div>
+  `;
+
+  // Load duration from metadata
+  const probe = new Audio();
+  probe.preload = "metadata";
+  probe.src = t.src;
+  probe.addEventListener("loadedmetadata", () => {
+    const d = fmt(probe.duration);
+    row.querySelector(".row-duration").textContent = d;
+    if (i === 0) heroDuration.textContent = d;
+  });
+
+  // Click row to load & play
+  row.addEventListener("click", () => {
+    if (currentIndex === i && isPlaying) {
+      audio.pause(); setPaused(); highlightRow(i);
+    } else if (currentIndex === i) {
+      tryPlay(); highlightRow(i);
+    } else {
+      loadTrack(i, true);
+    }
+  });
+
+  row.querySelector(".row-play-btn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    row.click();
+  });
+
+  trackList.appendChild(row);
+});
+
+/* ─────────────────────────────────────────────
+   Sticky player controls
+───────────────────────────────────────────── */
+
+// Play/pause
+document.getElementById("sp-play").addEventListener("click", () => {
+  if (!audio.src) return;
+  if (isPlaying) { audio.pause(); setPaused(); }
+  else           { tryPlay(); }
+  highlightRow(currentIndex);
+});
+
+// Prev / Next
+document.getElementById("sp-prev").addEventListener("click", () => {
+  if (audio.currentTime > 3) audio.currentTime = 0;
+  else loadTrack((currentIndex - 1 + TRACKS.length) % TRACKS.length, isPlaying);
+});
+document.getElementById("sp-next").addEventListener("click", () => {
+  loadTrack((currentIndex + 1) % TRACKS.length, isPlaying);
+});
+
+// Expand / collapse toggle button
+document.getElementById("sp-toggle").addEventListener("click", () => {
+  stickyExpanded = !stickyExpanded;
+  stickyBar.classList.toggle("expanded", stickyExpanded);
+  document.body.classList.toggle("player-expanded", stickyExpanded);
+});
+
+// Compact row click expands (but not if clicking a button inside)
+document.getElementById("sp-compact-row").addEventListener("click", () => {
+  stickyExpanded = !stickyExpanded;
+  stickyBar.classList.toggle("expanded", stickyExpanded);
+  document.body.classList.toggle("player-expanded", stickyExpanded);
+});
+
+// Seekable bar in expanded mode
+let spSeeking = false;
+
+function spSeekTo(e) {
+  const rect = spSeekTrack.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  if (isFinite(audio.duration)) {
+    audio.currentTime = ratio * audio.duration;
+    const pct = (ratio * 100) + "%";
+    spSeekFill.style.width   = pct;
+    spRailFill.style.width   = pct;
+    progressFill.style.width = pct;
+  }
+}
+
+spSeekTrack.addEventListener("mousedown", (e) => { spSeeking = true; spSeekTo(e); e.stopPropagation(); });
+window.addEventListener("mousemove", (e) => { if (spSeeking) spSeekTo(e); });
+window.addEventListener("mouseup",   ()  => { spSeeking = false; });
+
+spSeekTrack.addEventListener("touchstart", (e) => { spSeeking = true; spSeekTo(e.touches[0]); }, { passive: true });
+window.addEventListener("touchmove",  (e) => { if (spSeeking) spSeekTo(e.touches[0]); }, { passive: true });
+window.addEventListener("touchend",   ()  => { spSeeking = false; });
+
+// Thin rail also seeks (compact mode)
+document.getElementById("sp-rail").addEventListener("click", (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  if (isFinite(audio.duration)) {
+    audio.currentTime = ratio * audio.duration;
+    const pct = (ratio * 100) + "%";
+    spRailFill.style.width   = pct;
+    spSeekFill.style.width   = pct;
+    progressFill.style.width = pct;
+  }
+  e.stopPropagation();
+});
+
+// Volume
+spVol.addEventListener("input", () => {
+  audio.volume = spVol.value / 100;
+  volSlider.value = spVol.value;
+});
+volSlider.addEventListener("input", () => {
+  spVol.value = volSlider.value;
+});
+
+/* ─────────────────────────────────────────────
+   Init — load first track silently
+───────────────────────────────────────────── */
+loadTrack(0, false);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DJ CARLOS | Bringing the Beat to Mexico City & Beyond</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@700;800;900&family=Geist:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary-fixed": "#7df4ff",
+          "surface-dim": "#131313",
+          "on-background": "#e5e2e1",
+          "inverse-surface": "#e5e2e1",
+          "primary": "#dbfcff",
+          "error-container": "#93000a",
+          "inverse-on-surface": "#313030",
+          "surface": "#131313",
+          "surface-container-highest": "#353534",
+          "surface-bright": "#3a3939",
+          "on-tertiary": "#223600",
+          "tertiary-fixed-dim": "#94db00",
+          "surface-container-low": "#1c1b1b",
+          "on-primary-fixed": "#002022",
+          "outline-variant": "#3b494b",
+          "on-primary-fixed-variant": "#004f54",
+          "surface-container-lowest": "#0e0e0e",
+          "inverse-primary": "#006970",
+          "background": "#131313",
+          "surface-tint": "#00dbe9",
+          "primary-container": "#00f0ff",
+          "surface-container-high": "#2a2a2a",
+          "on-secondary-container": "#590026",
+          "on-surface-variant": "#b9cacb",
+          "on-tertiary-container": "#456900",
+          "error": "#ffb4ab",
+          "on-primary": "#00363a",
+          "secondary": "#ffb1c3",
+          "secondary-container": "#ff4b89",
+          "on-secondary": "#66002c",
+          "secondary-fixed": "#ffd9e0",
+          "secondary-fixed-dim": "#ffb1c3",
+          "tertiary-fixed": "#a9f900",
+          "surface-container": "#201f1f",
+          "on-surface": "#e5e2e1",
+          "on-secondary-fixed-variant": "#8f0041",
+          "tertiary-container": "#a2ef00",
+          "outline": "#849495",
+          "on-tertiary-fixed-variant": "#334f00",
+          "tertiary": "#e5ffba",
+          "on-error": "#690005"
+        },
+        borderRadius: {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        spacing: {
+          "margin-mobile": "20px",
+          "unit": "4px",
+          "container-max": "1440px",
+          "margin-desktop": "64px",
+          "gutter": "24px"
+        },
+        fontFamily: {
+          "body-lg": ["Geist"],
+          "headline-lg": ["Anybody"],
+          "label-mono": ["Geist"],
+          "display-hero": ["Anybody"],
+          "body-md": ["Geist"],
+          "headline-md": ["Anybody"],
+          "headline-lg-mobile": ["Anybody"]
+        },
+        fontSize: {
+          "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+          "headline-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "800"}],
+          "label-mono": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+          "display-hero": ["80px", {"lineHeight": "1.0", "letterSpacing": "-0.04em", "fontWeight": "900"}],
+          "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+          "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+          "headline-lg-mobile": ["32px", {"lineHeight": "1.1", "fontWeight": "800"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body {
+    background-color: #050505;
+    color: #e5e2e1;
+    overflow-x: hidden;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    border-color: rgba(0, 240, 255, 0.4);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+  }
+
+  .neon-glow-primary {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+  }
+
+  .neon-glow-primary:hover {
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.6);
+  }
+
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.6), 0 0 40px rgba(0, 240, 255, 0.2);
+  }
+
+  .visualizer-bar {
+    animation: bounce 1.2s ease-in-out infinite alternate;
+  }
+
+  @keyframes bounce {
+    0%   { height: 10px; }
+    100% { height: 40px; }
+  }
+</style>
+</head>
+<body class="font-body-md text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- ── NAV ── -->
+<nav class="fixed top-0 w-full bg-surface/40 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,240,255,0.1)] z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4">
+  <div class="font-headline-md text-headline-md font-black tracking-tighter text-primary-container">
+    DJ CARLOS
+  </div>
+  <div class="hidden md:flex items-center gap-8">
+    <a class="font-body-lg text-body-lg text-primary-container font-bold border-b-2 border-primary-container" href="#">Gigs</a>
+    <a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors" href="mixes.html">Mixes</a>
+    <a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors" href="booking.html">Book</a>
+  </div>
+  <a href="booking.html" class="px-6 py-2 bg-primary-container text-on-primary-container font-bold text-label-mono uppercase tracking-widest scale-95 active:scale-90 transition-transform hover:opacity-90 inline-block">
+    Get In Touch
+  </a>
+</nav>
+
+<main>
+
+  <!-- ── HERO ── -->
+  <section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+
+    <!-- WebGL Shader Background -->
+    <div class="absolute inset-0 w-full h-full z-0 opacity-80">
+      <canvas id="shader-canvas" style="display:block;width:100%;height:100%"></canvas>
+      <script>
+      (function() {
+        const canvas = document.getElementById('shader-canvas');
+        function syncSize() {
+          const w = canvas.clientWidth  || 1280;
+          const h = canvas.clientHeight || 720;
+          if (canvas.width !== w || canvas.height !== h) {
+            canvas.width  = w;
+            canvas.height = h;
+          }
+        }
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(syncSize).observe(canvas);
+        }
+        syncSize();
+
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+        if (!gl) return;
+
+        const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+        const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+    vec2 uv = v_texCoord;
+    float noise = sin(uv.x * 3.0 + u_time * 0.5) * cos(uv.y * 2.0 - u_time * 0.3);
+    noise += sin(uv.y * 4.0 + u_time * 0.2) * cos(uv.x * 5.0 + u_time * 0.4);
+    vec3 color1 = vec3(0.0, 0.1, 0.2);
+    vec3 color2 = vec3(0.0, 0.8, 1.0);
+    vec3 color3 = vec3(1.0, 0.0, 0.5);
+    vec3 color4 = vec3(0.5, 1.0, 0.0);
+    vec3 finalColor = mix(color1, color2, clamp(noise + uv.x, 0.0, 1.0));
+    finalColor = mix(finalColor, color3, clamp(sin(u_time * 0.2) * 0.5 + 0.5 - uv.y, 0.0, 1.0));
+    finalColor = mix(finalColor, color4, clamp(noise * 0.3, 0.0, 1.0));
+    finalColor *= 0.6;
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+
+        function cs(type, src) {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          return s;
+        }
+        const prog = gl.createProgram();
+        gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+        gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+        const pos = gl.getAttribLocation(prog, 'a_position');
+        gl.enableVertexAttribArray(pos);
+        gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+
+        const uTime  = gl.getUniformLocation(prog, 'u_time');
+        const uRes   = gl.getUniformLocation(prog, 'u_resolution');
+        const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+        let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+        window.addEventListener('mousemove', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width && rect.height) {
+            mouse.x = ((e.clientX - rect.left) / rect.width)  * canvas.width;
+            mouse.y = (1.0 - (e.clientY - rect.top) / rect.height) * canvas.height;
+          }
+        });
+
+        function render(t) {
+          if (typeof ResizeObserver === 'undefined') syncSize();
+          gl.viewport(0, 0, canvas.width, canvas.height);
+          if (uTime)  gl.uniform1f(uTime,  t * 0.001);
+          if (uRes)   gl.uniform2f(uRes,   canvas.width, canvas.height);
+          if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          requestAnimationFrame(render);
+        }
+        render(0);
+      })();
+      </script>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 text-center px-margin-mobile">
+      <h1 class="font-display-hero text-display-hero text-glow text-primary-container tracking-tighter mb-4 animate-pulse">
+        DJ CARLOS
+      </h1>
+      <p class="font-headline-md text-headline-md text-on-surface-variant uppercase tracking-[0.4em] mb-12">
+        Bringing the Beat to Mexico City &amp; Beyond
+      </p>
+      <button class="group relative inline-flex items-center justify-center px-10 py-4 font-headline-md text-headline-md bg-primary-container text-on-primary-container font-black neon-glow-primary transition-all duration-300 hover:scale-105 active:scale-95">
+        Book Now
+      </button>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+      <span class="text-label-mono uppercase tracking-tighter font-bold">Scroll to Explore</span>
+      <div class="w-[1px] h-12 bg-gradient-to-b from-primary-container to-transparent"></div>
+    </div>
+  </section>
+
+  <!-- ── UPCOMING GIGS ── -->
+  <section class="py-32 relative bg-surface-dim">
+    <div class="px-margin-mobile md:px-margin-desktop mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8">
+      <div>
+        <span class="text-primary font-label-mono uppercase tracking-widest block mb-4">Tour Schedule 2026</span>
+        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-tight">UPCOMING GIGS</h2>
+      </div>
+      <!-- Visualizer -->
+      <div class="flex items-end gap-1 h-12 pb-2">
+        <div class="visualizer-bar w-1 bg-primary-container" style="animation-delay:0.1s"></div>
+        <div class="visualizer-bar w-1 bg-secondary"         style="animation-delay:0.3s"></div>
+        <div class="visualizer-bar w-1 bg-primary-container" style="animation-delay:0.2s"></div>
+        <div class="visualizer-bar w-1 bg-secondary"         style="animation-delay:0.5s"></div>
+        <div class="visualizer-bar w-1 bg-primary-container" style="animation-delay:0.4s"></div>
+      </div>
+    </div>
+
+    <!-- Horizontal Scroll -->
+    <div class="relative group">
+      <div class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-surface-dim to-transparent z-10 pointer-events-none"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-surface-dim to-transparent z-10 pointer-events-none"></div>
+
+      <div class="flex overflow-x-auto hide-scrollbar gap-gutter px-margin-mobile md:px-margin-desktop pb-12" id="gigs-scroll" style="will-change:scroll-position;cursor:grab;">
+
+        <!-- Card 1 -->
+        <div class="flex-shrink-0 w-[320px] md:w-[400px] snap-start glass-card p-8 group/card">
+          <div class="flex justify-between items-start mb-12">
+            <div class="text-primary-container font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-tighter">
+              JUL <span class="block">12</span>
+            </div>
+            <span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover/card:text-primary-container transition-colors">stadium</span>
+          </div>
+          <div class="mb-8">
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-1">FORO SOL</h3>
+            <p class="font-label-mono text-label-mono text-on-surface-variant uppercase">Ciudad de México, MX</p>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 border border-primary/20 text-primary-fixed text-label-mono uppercase tracking-widest">Festival</span>
+            <span class="material-symbols-outlined text-primary-container opacity-0 group-hover/card:opacity-100 transition-opacity">arrow_forward</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flex-shrink-0 w-[320px] md:w-[400px] snap-start glass-card p-8 group/card">
+          <div class="flex justify-between items-start mb-12">
+            <div class="text-primary-container font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-tighter">
+              JUL <span class="block">19</span>
+            </div>
+            <span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover/card:text-primary-container transition-colors">nights_stay</span>
+          </div>
+          <div class="mb-8">
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-1">CARADURA</h3>
+            <p class="font-label-mono text-label-mono text-on-surface-variant uppercase">Colonia Roma, CDMX</p>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 border border-primary/20 text-primary-fixed text-label-mono uppercase tracking-widest">Club Night</span>
+            <span class="material-symbols-outlined text-primary-container opacity-0 group-hover/card:opacity-100 transition-opacity">arrow_forward</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flex-shrink-0 w-[320px] md:w-[400px] snap-start glass-card p-8 group/card">
+          <div class="flex justify-between items-start mb-12">
+            <div class="text-primary-container font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-tighter">
+              JUL <span class="block">26</span>
+            </div>
+            <span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover/card:text-primary-container transition-colors">waves</span>
+          </div>
+          <div class="mb-8">
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-1">MULTIFORO ALICIA</h3>
+            <p class="font-label-mono text-label-mono text-on-surface-variant uppercase">Doctores, CDMX</p>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 border border-primary/20 text-primary-fixed text-label-mono uppercase tracking-widest">Open Air</span>
+            <span class="material-symbols-outlined text-primary-container opacity-0 group-hover/card:opacity-100 transition-opacity">arrow_forward</span>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="flex-shrink-0 w-[320px] md:w-[400px] snap-start glass-card p-8 group/card">
+          <div class="flex justify-between items-start mb-12">
+            <div class="text-primary-container font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-tighter">
+              AUG <span class="block">02</span>
+            </div>
+            <span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover/card:text-primary-container transition-colors">bolt</span>
+          </div>
+          <div class="mb-8">
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-1">CLUB 69</h3>
+            <p class="font-label-mono text-label-mono text-on-surface-variant uppercase">Centro Histórico, CDMX</p>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 border border-primary/20 text-primary-fixed text-label-mono uppercase tracking-widest">Late Night Set</span>
+            <span class="material-symbols-outlined text-primary-container opacity-0 group-hover/card:opacity-100 transition-opacity">arrow_forward</span>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="flex-shrink-0 w-[320px] md:w-[400px] snap-start glass-card p-8 group/card">
+          <div class="flex justify-between items-start mb-12">
+            <div class="text-primary-container font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-tighter">
+              AUG <span class="block">09</span>
+            </div>
+            <span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover/card:text-primary-container transition-colors">roofing</span>
+          </div>
+          <div class="mb-8">
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-1">TERRAZA CDMX</h3>
+            <p class="font-label-mono text-label-mono text-on-surface-variant uppercase">Polanco, CDMX</p>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 border border-primary/20 text-primary-fixed text-label-mono uppercase tracking-widest">Rooftop</span>
+            <span class="material-symbols-outlined text-primary-container opacity-0 group-hover/card:opacity-100 transition-opacity">arrow_forward</span>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="flex-shrink-0 w-[320px] md:w-[400px] snap-start glass-card p-8 group/card">
+          <div class="flex justify-between items-start mb-12">
+            <div class="text-primary-container font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-tighter">
+              SEP <span class="block">06</span>
+            </div>
+            <span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover/card:text-primary-container transition-colors">music_note</span>
+          </div>
+          <div class="mb-8">
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-1">GUADALAJARA ARENA</h3>
+            <p class="font-label-mono text-label-mono text-on-surface-variant uppercase">Guadalajara, MX</p>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 border border-primary/20 text-primary-fixed text-label-mono uppercase tracking-widest">World Tour</span>
+            <span class="material-symbols-outlined text-primary-container opacity-0 group-hover/card:opacity-100 transition-opacity">arrow_forward</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTERSTITIAL ── -->
+  <section class="h-[614px] relative overflow-hidden flex items-center justify-center">
+    <div class="absolute inset-0 z-0">
+      <div class="w-full h-full bg-cover bg-fixed bg-center brightness-50"
+           style="background-image: url('https://images.unsplash.com/photo-1571266028253-6c7f4e9f4b1e?w=1600&q=80&auto=format&fit=crop');
+                  background-color: #050505;">
+      </div>
+      <!-- Dark cyan gradient overlay -->
+      <div class="absolute inset-0" style="background: linear-gradient(to bottom, #131313 0%, rgba(0,15,20,0.5) 50%, #0e0e0e 100%);"></div>
+      <!-- Cyan orb glow -->
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div style="width:600px;height:300px;background:radial-gradient(ellipse,rgba(0,240,255,0.08) 0%,transparent 70%);"></div>
+      </div>
+    </div>
+    <div class="relative z-10 text-center">
+      <h3 class="font-display-hero text-headline-lg md:text-display-hero tracking-tighter text-on-surface opacity-90 italic">NO LIMITS.</h3>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="w-full py-12 bg-surface-container-lowest border-t border-white/5 flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-gutter">
+  <div class="font-headline-md text-headline-md text-primary font-black tracking-tighter">
+    DJ CARLOS
+  </div>
+  <div class="flex flex-wrap justify-center gap-8 my-8 md:my-0">
+    <a class="font-label-mono text-label-mono text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="https://www.instagram.com/djcarlosmx" target="_blank" rel="noopener">Instagram</a>
+    <a class="font-label-mono text-label-mono text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="https://soundcloud.com/djcarlosmx" target="_blank" rel="noopener">Soundcloud</a>
+    <a class="font-label-mono text-label-mono text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="https://open.spotify.com/artist/djcarlosmx" target="_blank" rel="noopener">Spotify</a>
+    <a class="font-label-mono text-label-mono text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="booking.html" target="_blank" rel="noopener">Press Kit</a>
+  </div>
+  <div class="font-label-mono text-label-mono text-on-surface-variant opacity-60">
+    © 2026 DJ CARLOS. ALL RIGHTS RESERVED.
+  </div>
+</footer>
+
+<script>
+  // Momentum drag-to-scroll
+  const scrollContainer = document.getElementById('gigs-scroll');
+  let isDown = false, startX, startScrollLeft;
+  let velX = 0, lastX = 0, lastT = 0, rafId = null;
+
+  function cancelMomentum() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+  }
+
+  function momentum() {
+    velX *= 0.92;
+    if (Math.abs(velX) < 0.5) return;
+    scrollContainer.scrollLeft += velX;
+    rafId = requestAnimationFrame(momentum);
+  }
+
+  scrollContainer.addEventListener('mousedown', (e) => {
+    cancelMomentum();
+    isDown = true;
+    startX = e.pageX;
+    startScrollLeft = scrollContainer.scrollLeft;
+    lastX = e.pageX;
+    lastT = performance.now();
+    scrollContainer.style.cursor = 'grabbing';
+    scrollContainer.style.userSelect = 'none';
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!isDown) return;
+    isDown = false;
+    scrollContainer.style.cursor = 'grab';
+    scrollContainer.style.userSelect = '';
+    rafId = requestAnimationFrame(momentum);
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    const now = performance.now();
+    const dt = now - lastT || 16;
+    velX = (lastX - e.pageX) / dt * 16;
+    lastX = e.pageX;
+    lastT = now;
+    scrollContainer.scrollLeft = startScrollLeft + (startX - e.pageX);
+  });
+
+  // Live visualizer randomness
+  const bars = document.querySelectorAll('.visualizer-bar');
+  setInterval(() => {
+    bars.forEach(bar => {
+      const h = Math.floor(Math.random() * 40) + 10;
+      const d = (Math.random() * 0.5) + 0.3;
+      bar.style.height = `${h}px`;
+      bar.style.transition = `height ${d}s ease-in-out`;
+    });
+  }, 500);
+</script>
+
+</body>
+</html>
